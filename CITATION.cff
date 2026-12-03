@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, reproducibility archive, or derived tables, please cite this repository and the accompanying article."
+title: "Cell-type-specific vulnerability mapping and small-molecule rescue prioritization in CPEB4-mediated idiopathic autism using human single-nucleus transcriptomics and CellGemma"
+version: 1.0.0
+date-released: 2026-12-03
+license: MIT
+authors:
+  - family-names: "Alvarado"
+    given-names: "Ysaías J."
+    affiliation: "Centro de Biomedicina Molecular 'Dr. Humberto Fernández Morán', Instituto Venezolano de Investigaciones Científicas (IVIC), Maracaibo, Venezuela"
+  - family-names: "Cardozo-Urdaneta"
+    given-names: "Arlene"
+    affiliation: "Centro de Biomedicina Molecular 'Dr. Humberto Fernández Morán', Instituto Venezolano de Investigaciones Científicas (IVIC), Maracaibo, Venezuela"
+  - family-names: "Lossada"
+    given-names: "Carla"
+    affiliation: "Centro de Biomedicina Molecular 'Dr. Humberto Fernández Morán', Instituto Venezolano de Investigaciones Científicas (IVIC), Maracaibo, Venezuela"
+  - family-names: "Delgado"
+    given-names: "Ariana"
+    affiliation: "Centro de Biomedicina Molecular 'Dr. Humberto Fernández Morán', Instituto Venezolano de Investigaciones Científicas (IVIC), Maracaibo, Venezuela"
+  - family-names: "Quintero"
+    given-names: "Máximo"
+    affiliation: "Servicio Autónomo Hospital Universitario de Maracaibo (SAHUM), Servicio de Neurología & Facultad de Medicina, Universidad del Zulia, Maracaibo, Venezuela"
+  - family-names: "González-Paz"
+    given-names: "Lenin"
+    email: "lgonzalezpaz@gmail.com"
+    affiliation: "Centro de Biomedicina Molecular 'Dr. Humberto Fernández Morán', Instituto Venezolano de Investigaciones Científicas (IVIC), Maracaibo, Venezuela"
+keywords:
+  - autism spectrum disorder
+  - CPEB4
+  - single-nucleus RNA-seq
+  - anterior cingulate cortex
+  - thalamic reticular nucleus
+  - CellGemma
+  - LINCS L1000
+  - drug repurposing

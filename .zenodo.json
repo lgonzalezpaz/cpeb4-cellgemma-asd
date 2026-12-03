@@ -1,0 +1,44 @@
+{
+  "title": "Cell-type-specific vulnerability mapping and small-molecule rescue prioritization in CPEB4-mediated idiopathic autism using human single-nucleus transcriptomics and CellGemma",
+  "description": "Reproducible bioinformatics pipeline, empirical LINCS L1000/SciPlex drug-rescue screening, CellGemma vocabulary/decoder audit, 600-dpi figures, and turnkey Google Colab T4/A100 GPU validation notebooks for CPEB4-mediated idiopathic autism spectrum disorder.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Alvarado, Ysaías J.",
+      "affiliation": "Centro de Biomedicina Molecular \"Dr. Humberto Fernández Morán\", Instituto Venezolano de Investigaciones Científicas (IVIC), Maracaibo, Venezuela"
+    },
+    {
+      "name": "Cardozo-Urdaneta, Arlene",
+      "affiliation": "Centro de Biomedicina Molecular \"Dr. Humberto Fernández Morán\", Instituto Venezolano de Investigaciones Científicas (IVIC), Maracaibo, Venezuela"
+    },
+    {
+      "name": "Lossada, Carla",
+      "affiliation": "Centro de Biomedicina Molecular \"Dr. Humberto Fernández Morán\", Instituto Venezolano de Investigaciones Científicas (IVIC), Maracaibo, Venezuela"
+    },
+    {
+      "name": "Delgado, Ariana",
+      "affiliation": "Centro de Biomedicina Molecular \"Dr. Humberto Fernández Morán\", Instituto Venezolano de Investigaciones Científicas (IVIC), Maracaibo, Venezuela"
+    },
+    {
+      "name": "Quintero, Máximo",
+      "affiliation": "Servicio Autónomo Hospital Universitario de Maracaibo (SAHUM), Servicio de Neurología & Facultad de Medicina, Universidad del Zulia, Maracaibo, Venezuela"
+    },
+    {
+      "name": "González-Paz, Lenin",
+      "affiliation": "Centro de Biomedicina Molecular \"Dr. Humberto Fernández Morán\", Instituto Venezolano de Investigaciones Científicas (IVIC), Maracaibo, Venezuela"
+    }
+  ],
+  "keywords": [
+    "autism spectrum disorder",
+    "CPEB4",
+    "single-nucleus RNA-seq",
+    "anterior cingulate cortex",
+    "thalamic reticular nucleus",
+    "CellGemma",
+    "LINCS L1000",
+    "drug repurposing",
+    "reproducibility"
+  ],
+  "access_right": "open"
+}
