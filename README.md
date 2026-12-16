@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Citation: CFF](https://img.shields.io/badge/Citation-CITATION.cff-orange.svg)](CITATION.cff)
 
-Reproducible bioinformatics pipeline, empirical perturbation screen, publication figures, and turnkey free-GPU validation notebooks accompanying the study by **Ysaías J. Alvarado¹, Arlene Cardozo-Urdaneta¹, Carla Lossada¹, Ariana Delgado¹, Máximo Quintero²,³, and Lenin González-Paz¹\*** (*IVIC / SAHUM / Universidad del Zulia, Maracaibo, Venezuela*; correspondence: `lgonzalezpaz@gmail.com`).
+Reproducible bioinformatics pipeline, empirical perturbation screen, publication figures, and turnkey free-GPU validation notebooks accompanying the study by **Ysaías J. Alvarado¹, ..., and Lenin González-Paz¹\*** (*IVIC / SAHUM / Universidad del Zulia, Maracaibo, Venezuela*; correspondence: `lgonzalezpaz@gmail.com`).
 
 ---
 
