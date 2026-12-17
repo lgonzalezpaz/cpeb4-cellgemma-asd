@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Citation: CFF](https://img.shields.io/badge/Citation-CITATION.cff-orange.svg)](CITATION.cff)
 
-Reproducible bioinformatics pipeline, empirical perturbation screen, publication figures, and turnkey free-GPU validation notebooks accompanying the study by **Ysaías J. Alvarado¹, ..., and Lenin González-Paz¹\*** (*IVIC / SAHUM / Universidad del Zulia, Maracaibo, Venezuela*; correspondence: `lgonzalezpaz@gmail.com`).
+Reproducible bioinformatics pipeline, empirical perturbation screen, publication figures, and turnkey free-GPU validation notebooks accompanying the study by **Ysaías J. Alvarado¹, Arlene Cardozo-Urdaneta¹, Carla Lossada¹, Ariana Delgado¹, Máximo Quintero²,³, and Lenin González-Paz¹\*** (*IVIC / SAHUM / Universidad del Zulia, Maracaibo, Venezuela*; correspondence: `lgonzalezpaz@gmail.com`).
 
 ---
 
@@ -40,6 +40,7 @@ cpeb4-cellgemma-asd/
 │   ├── 07_verify_references.py                # Verifies all 22 bibliographic references via Crossref & Hugging Face
 │   ├── 08_build_manuscript_and_supp.py        # Reconstructs DOCX/MD manuscript & Supplementary Tables S1-S8
 │   ├── 09_check_document.py                   # Automated editorial, OMML, citation-order & word-count QA audit
+│   ├── 10_multiseed_sensitivity.py            # 10-seed stochastic invariance audit -> results/multiseed_sensitivity.csv
 │   └── docx_tools.py, omml.py, fig_style.py   # Word XML, native OMML math, and plotting helpers
 ├── results/                                   # Deterministic CSV/JSON/JSONL outputs used for all tables & figures
 ├── figures/                                   # Publication-ready Figure1-5 (.png at 600 dpi and .pdf)
@@ -58,7 +59,7 @@ cpeb4-cellgemma-asd/
 
 ## Quick Start for Referees (Local CPU Pipeline)
 
-Every statistical table, permutation test ($B = 2{,}000$ donor permutations; $B = 10{,}000$ LINCS permutations), sensitivity analysis, and publication figure runs deterministically on a standard laptop CPU (`SEED = 42`):
+Every statistical table, permutation test ($B = 2{,}000$ donor permutations; $B = 10{,}000$ LINCS permutations), sensitivity analysis, and publication figure runs deterministically on a standard laptop CPU (`--seed 42` by default):
 
 ```bash
 pip install -r requirements.txt
@@ -70,7 +71,14 @@ python 04_lincs_l1000_virtual_screen.py
 python 05_cellgemma_integration_and_colab.py
 python 06_generate_figures.py
 python 07_verify_references.py
+python 10_multiseed_sensitivity.py
 ```
+
+### Seed Invariance and Reproducibility
+
+- **Default seed preservation (`--seed 42`):** When invoked without arguments, `02_velmeshev_acc_pfc_snrnaseq.py`, `03_thalamus_trn_vulnerability.py`, and `04_lincs_l1000_virtual_screen.py` default to `42` solely to guarantee bit-for-bit reproduction of all published manuscript tables in `results/`.
+- **Running with arbitrary seeds:** Pass `--seed <N>` on the CLI (e.g., `python 04_lincs_l1000_virtual_screen.py --seed 101`) or set the environment variable `CPEB4_SEED=<N>` prior to execution. In the GPU inference notebooks (`notebooks/cellgemma_cpeb4_t4_pilot.ipynb` and `notebooks/cellgemma_cpeb4_gpu_validation.ipynb`), PyTorch RNG state is seeded at the top of the inference cell via `CELLGEMMA_SEED` (default `42`).
+- **Multi-seed invariance check (`code/10_multiseed_sensitivity.py`):** Evaluates stochastic background-gene sampling, donor permutations/bootstraps, and LINCS permutations across 10 independent non-42 seeds (`101, 202, 303, 404, 505, 606, 707, 808, 909, 1010`), writing a compact summary to [`results/multiseed_sensitivity.csv`](results/multiseed_sensitivity.csv). Across all 10 seeds: Velmeshev donor-permutation $p$-value rankings retain Spearman $\rho = 0.9960 \pm 0.0016$ vs baseline (`ACC::L2/3` and `ACC::IN-SST` remain $p < 0.05$ in 10/10 seeds); Li et al. (2020) full-universe 250-gene background controls retain TRN separation in 10/10 seeds ($\text{Cliff's }\delta = -0.2244 \pm 0.0346$); LINCS consensus selectivity ranking (`I_sel`) is strictly deterministic ($\rho = 1.0000$) with permutation `z_perm` rank correlation $\rho = 0.99990 \pm 0.000003$; `Robustic-Acid` stays significant at $q_z < 0.01$ in 10/10 seeds ($q_z = 0.0057 \pm 0.0007$); and all six BBB+ pilot candidates stay $p_{\text{perm}} < 0.05$ in 10/10 seeds.
 
 See [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md) for all public source accessions (Parras et al. 2018, Velmeshev et al. 2019 via UCSC Cell Browser, Li et al. 2020 `GSE145273`, Lo Giudice et al. 2024, BrainSpan, Allen Human Brain Atlas, MGI, Enrichr LINCS L1000 / SciPlex, PubChem PUG-REST, and `google/cellgemma-e4b`). Note that the manuscript files under editorial review are distributed separately from this public code/data archive.
 
