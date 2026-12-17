@@ -15,8 +15,8 @@ Referees and readers can launch and reproduce the `google/cellgemma-e4b` counter
 
 | Workflow | Scope & Runtime | Free GPU Launch |
 | :--- | :--- | :--- |
-| **T4 GPU Pilot (Self-Contained, Verified)** | 16 embedded prompts: Top 6 BBB+ drugs × `ACC::L2/3` & `L4` + 2 `Microglia` controls + 2 *CPEB4* knockdowns (executed cleanly in 1,240.9 s on free Colab Tesla T4; outputs archived in [`results/cellgemma_t4_pilot_results.csv`](results/cellgemma_t4_pilot_results.csv)) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1bK-wlp70xm5q6IGocnsITxiGaGZUGDUQ) |
-| **Full Validation Suite** | Full 187-prompt matrix (`results/cellgemma_prompts_top20.jsonl`; upload alongside notebook; recommended `L4`/`A100` `bfloat16` or batched `T4`) | [notebooks/cellgemma_cpeb4_gpu_validation.ipynb](notebooks/cellgemma_cpeb4_gpu_validation.ipynb) |
+| **T4 GPU Pilot (Self-Contained, Verified)** | 16 embedded prompts: Top 6 BBB+ drugs × `ACC::L2/3` & `L4` + 2 `Microglia` controls + 2 *CPEB4* knockdowns (executed cleanly in 1,240.9 s on free Colab Tesla T4; outputs archived in [`results/cellgemma_t4_pilot_results.csv` (in `results.zip`)](results.zip)) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1bK-wlp70xm5q6IGocnsITxiGaGZUGDUQ) |
+| **Full Validation Suite** | Full 187-prompt matrix (`results/cellgemma_prompts_top20.jsonl`; upload alongside notebook; recommended `L4`/`A100` `bfloat16` or batched `T4`) | [`notebooks/cellgemma_cpeb4_gpu_validation.ipynb` (in `notebooks.zip`)](notebooks.zip) |
 | **Official Model Weights** | Open-weights Gemma 4 E4B (`google/cellgemma-e4b`, Apache 2.0) & Stage-2 `ExpressionDecoder`s | [Hugging Face Hub](https://huggingface.co/google/cellgemma-e4b) |
 
 > **Repository maintainers (GitHub → Colab & Zenodo setup):**
@@ -27,6 +27,8 @@ Referees and readers can launch and reproduce the `google/cellgemma-e4b` counter
 ---
 
 ## Repository Layout
+
+The `code/`, `results/`, `figures/`, and `notebooks/` directories are packaged on GitHub as [`code.zip`](code.zip), [`results.zip`](results.zip), [`figures.zip`](figures.zip), and [`notebooks.zip`](notebooks.zip), respectively (uncompressed layout shown below):
 
 ```text
 cpeb4-cellgemma-asd/
@@ -62,6 +64,7 @@ cpeb4-cellgemma-asd/
 Every statistical table, permutation test ($B = 2{,}000$ donor permutations; $B = 10{,}000$ LINCS permutations), sensitivity analysis, and publication figure runs deterministically on a standard laptop CPU (`--seed 42` by default):
 
 ```bash
+# First unzip code.zip (and results.zip / notebooks.zip if needed)
 pip install -r requirements.txt
 cd code
 python 01_curate_cpeb4_network.py
@@ -78,7 +81,7 @@ python 10_multiseed_sensitivity.py
 
 - **Default seed preservation (`--seed 42`):** When invoked without arguments, `02_velmeshev_acc_pfc_snrnaseq.py`, `03_thalamus_trn_vulnerability.py`, and `04_lincs_l1000_virtual_screen.py` default to `42` solely to guarantee bit-for-bit reproduction of all published manuscript tables in `results/`.
 - **Running with arbitrary seeds:** Pass `--seed <N>` on the CLI (e.g., `python 04_lincs_l1000_virtual_screen.py --seed 101`) or set the environment variable `CPEB4_SEED=<N>` prior to execution. In the GPU inference notebooks (`notebooks/cellgemma_cpeb4_t4_pilot.ipynb` and `notebooks/cellgemma_cpeb4_gpu_validation.ipynb`), PyTorch RNG state is seeded at the top of the inference cell via `CELLGEMMA_SEED` (default `42`).
-- **Multi-seed invariance check (`code/10_multiseed_sensitivity.py`):** Evaluates stochastic background-gene sampling, donor permutations/bootstraps, and LINCS permutations across 10 independent non-42 seeds (`101, 202, 303, 404, 505, 606, 707, 808, 909, 1010`), writing a compact summary to [`results/multiseed_sensitivity.csv`](results/multiseed_sensitivity.csv). Across all 10 seeds: Velmeshev donor-permutation $p$-value rankings retain Spearman $\rho = 0.9960 \pm 0.0016$ vs baseline (`ACC::L2/3` and `ACC::IN-SST` remain $p < 0.05$ in 10/10 seeds); Li et al. (2020) full-universe 250-gene background controls retain TRN separation in 10/10 seeds ($\text{Cliff's }\delta = -0.2244 \pm 0.0346$); LINCS consensus selectivity ranking (`I_sel`) is strictly deterministic ($\rho = 1.0000$) with permutation `z_perm` rank correlation $\rho = 0.99990 \pm 0.000003$; `Robustic-Acid` stays significant at $q_z < 0.01$ in 10/10 seeds ($q_z = 0.0057 \pm 0.0007$); and all six BBB+ pilot candidates stay $p_{\text{perm}} < 0.05$ in 10/10 seeds.
+- **Multi-seed invariance check (`code/10_multiseed_sensitivity.py`):** Evaluates stochastic background-gene sampling, donor permutations/bootstraps, and LINCS permutations across 10 independent non-42 seeds (`101, 202, 303, 404, 505, 606, 707, 808, 909, 1010`), writing a compact summary to [`results/multiseed_sensitivity.csv` (in `results.zip`)](results.zip). Across all 10 seeds: Velmeshev donor-permutation $p$-value rankings retain Spearman $\rho = 0.9960 \pm 0.0016$ vs baseline (`ACC::L2/3` and `ACC::IN-SST` remain $p < 0.05$ in 10/10 seeds); Li et al. (2020) full-universe 250-gene background controls retain TRN separation in 10/10 seeds ($\text{Cliff's }\delta = -0.2244 \pm 0.0346$); LINCS consensus selectivity ranking (`I_sel`) is strictly deterministic ($\rho = 1.0000$) with permutation `z_perm` rank correlation $\rho = 0.99990 \pm 0.000003$; `Robustic-Acid` stays significant at $q_z < 0.01$ in 10/10 seeds ($q_z = 0.0057 \pm 0.0007$); and all six BBB+ pilot candidates stay $p_{\text{perm}} < 0.05$ in 10/10 seeds.
 
 See [`DATA_AVAILABILITY.md`](DATA_AVAILABILITY.md) for all public source accessions (Parras et al. 2018, Velmeshev et al. 2019 via UCSC Cell Browser, Li et al. 2020 `GSE145273`, Lo Giudice et al. 2024, BrainSpan, Allen Human Brain Atlas, MGI, Enrichr LINCS L1000 / SciPlex, PubChem PUG-REST, and `google/cellgemma-e4b`). Note that the manuscript files under editorial review are distributed separately from this public code/data archive.
 
